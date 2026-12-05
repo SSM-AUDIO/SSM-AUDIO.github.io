@@ -201,7 +201,7 @@ function renderCards() {
   var h = '';
   PLUGINS.forEach(function (p) {
     var out = p.status === 'out', free = p.status === 'free';
-    h += '<article class="card"><h3>' + p.name + ' <span class="badge' + (out || free ? '' : ' soon') + '">' + (free ? (lang === 'ru' ? 'бесплатный' : 'free') : out ? (p.buy ? (lang === 'ru' ? 'триал' : 'trial') : (lang === 'ru' ? 'доступен' : 'available')) : (lang === 'ru' ? 'скоро' : 'coming soon')) + '</span>' +
+    h += '<article class="card"><h3>' + p.name + ' <span class="badge' + (out || free ? '' : ' soon') + '">' + (free ? (lang === 'ru' ? 'free' : 'free') : out ? (p.buy ? (lang === 'ru' ? 'триал' : 'trial') : (lang === 'ru' ? 'free' : 'available')) : (lang === 'ru' ? 'скоро' : 'coming soon')) + '</span>' +
       (p.soon ? ' <span class="badge soon">' + (lang === 'ru' ? 'скоро' : 'coming soon') + '</span>' : '') + '</h3>';
     var hasLinks = !(free && !p.page);
     if (p.shot) h += '<button class="shot-button" type="button" aria-label="' + p.name + ' — zoom"><img class="shot' + (p.tall ? ' tall' : '') + '" src="' + p.shot + '" alt="' + p.name + '"></button>';
