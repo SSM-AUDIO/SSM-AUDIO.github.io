@@ -189,6 +189,13 @@ var PLUGINS = [
             ru: 'Инструмент для работы с импульсными характеристиками: загрузить и отредактировать IR, создать или записать его, и посмотреть как форму волны, спектр, АЧХ, фазу и групповую задержку.' },
     shot: 'images/ir-studio.webp',
     page: 'ir-studio/download.html', manualEn: 'ir-studio/manual-en.html', manualRu: 'ir-studio/manual-ru.html'
+  },
+  {
+    id: 'ssm-nam', name: 'SSM NAM', status: 'free',
+    tag: { en: 'Awesome SSM NAM – Neural Amp Modeler profiles for guitar and bass',
+           ru: 'Крутейшие профили SSM NAM – Neural Amp Modeler для гитары и баса' },
+    shot: 'images/NAM.jpg',
+    page: 'SSM_NAM_PROFILES.zip', download: true
   }
 ];
 
@@ -208,13 +215,13 @@ function renderCards() {
     var hasLinks = !(free && !p.page);
     if (p.shot) h += '<button class="shot-button" type="button" aria-label="' + p.name + ' — zoom"><img class="shot' + (p.tall ? ' tall' : '') + '" src="' + p.shot + '" alt="' + p.name + '"></button>';
     h += '<strong style="font-weight:600;display:block;margin-top:10px">' + T(p.tag) + '</strong>';
-    h += '<p>' + T(p.text) + '</p>';
+    if (p.text) h += '<p>' + T(p.text) + '</p>';
     if (hasLinks) h += '<div class="links">';
     if (free && ! p.page) {
       /* a free plug-in that is not released yet: no buttons */
     } else if (free) {
-      h += '<a class="btn" href="' + p.page + '">' + (lang === 'ru' ? 'Скачать' : 'Download') + '</a>';
-      h += '<a class="btn ghost" href="' + (lang === 'ru' ? p.manualRu : p.manualEn) + '">' + (lang === 'ru' ? 'Мануал' : 'Manual') + '</a>';
+      h += '<a class="btn" href="' + p.page + '"' + (p.download ? ' download' : '') + '>' + (lang === 'ru' ? 'Скачать' : 'Download') + '</a>';
+      if (p.manualEn && p.manualRu) h += '<a class="btn ghost" href="' + (lang === 'ru' ? p.manualRu : p.manualEn) + '">' + (lang === 'ru' ? 'Мануал' : 'Manual') + '</a>';
     } else if (out) {
       h += '<a class="btn" href="' + p.page + '">' + (lang === 'ru' ? 'Скачать' : 'Download') + '</a>';
       if (p.buy) h += '<a class="btn ghost" href="' + p.buy + '">' + (p.buyText ? T(p.buyText) : (lang === 'ru' ? 'Купить' : 'Buy')) + '</a>';
