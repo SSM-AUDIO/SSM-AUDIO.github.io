@@ -1,5 +1,5 @@
 {
-  "version": "0.2.2",
+  "version": "0.2.3",
   "url": "https://ssm-audio.github.io/Best-Limiter-3/download.html",
-  "notes": "Saturator key recovery and corrected, more readable input, output and loudness meters."
+  "notes": "Manual update check in the gear menu; automatic red dot when a newer version is available."
 }
