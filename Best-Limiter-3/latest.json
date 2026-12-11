@@ -1,5 +1,5 @@
 {
-  "version": "0.2.1",
+  "version": "0.2.2",
   "url": "https://ssm-audio.github.io/Best-Limiter-3/download.html",
-  "notes": "Windows compatibility: no AVX2 requirement or separate Visual C++ runtime. Price removed from the plugin."
+  "notes": "Saturator key recovery and corrected, more readable input, output and loudness meters."
 }
